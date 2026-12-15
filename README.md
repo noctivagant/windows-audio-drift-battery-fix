@@ -4,7 +4,8 @@ On some Windows laptops, sound and picture start in sync and the sound slowly ru
 ahead while the laptop is on battery. It happens in every player and in video calls.
 On the charger, everything stays in sync.
 
-This repository has a tool that measures the problem and a script that fixes it.
+This repository has a tool that measures the problem (`diagnostics_tool`) and a script
+that fixes it (`Fix-AudioDrift.ps1`).
 Both were developed and tested on an **HP OmniBook Ultra Flip 14** (model 14-fh0xxx).
 
 ## Cause
@@ -19,13 +20,14 @@ The tool plays silence on the default playback device and logs the gap between t
 sound the audio system has taken and the sound it reports as played. A healthy system
 keeps that gap constant. A growing gap is the drift.
 
-1. Run `publish/HpDriverTest.exe`. It needs no .NET install. The file isn't
+1. Run `diagnostics_tool/HpDriverTest.exe`. It needs no .NET install. The file isn't
    code-signed, so Windows shows an "unknown publisher" warning the first time.
 
-   To build the tool yourself instead, you need the .NET 10 SDK:
+   To build the tool yourself instead, you need the .NET 10 SDK. The source is in
+   `diagnostics_tool/src`:
 
    ```powershell
-   dotnet run -c Release
+   dotnet run -c Release --project diagnostics_tool/src
    ```
 
 2. Unplug the charger and start a video in any player. The fault needs a playing video
